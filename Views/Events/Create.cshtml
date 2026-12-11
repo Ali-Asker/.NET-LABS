@@ -1,0 +1,21 @@
+@model Assignment_1.Models.Event
+@{
+    ViewData["Title"] = "Create Event";
+}
+
+<h1>Create Event</h1>
+
+<div class="row">
+    <div class="col-lg-8">
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <partial name="_EventForm" />
+
+            <button type="submit" class="btn btn-primary">Create</button>
+            <a asp-action="Index" class="ms-2">Back to List</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

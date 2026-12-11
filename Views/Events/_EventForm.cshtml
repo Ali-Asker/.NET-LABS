@@ -1,0 +1,44 @@
+@model Assignment_1.Models.Event
+@* Form fields shared by Create and Edit. The surrounding <form> must use enctype="multipart/form-data". *@
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="mb-3">
+    <label asp-for="Title" class="form-label"></label>
+    <input asp-for="Title" class="form-control" />
+    <span asp-validation-for="Title" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Date" class="form-label"></label>
+    <input asp-for="Date" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+    <span asp-validation-for="Date" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Location" class="form-label"></label>
+    <input asp-for="Location" class="form-control" />
+    <span asp-validation-for="Location" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    @if (!string.IsNullOrEmpty(Model.BannerUrl))
+    {
+        <div class="mb-2">
+            <div class="form-label">Current Banner</div>
+            <img src="@Model.BannerUrl" alt="Current banner for @Model.Title" class="img-thumbnail banner-thumb" />
+        </div>
+    }
+    <label for="bannerImage" class="form-label">
+        @(string.IsNullOrEmpty(Model.BannerUrl) ? "Banner Image" : "Replace Banner Image")
+    </label>
+    <input type="file" id="bannerImage" name="bannerImage" class="form-control" accept=".jpg,.jpeg,.png,.gif,.webp" />
+    <div class="form-text">JPG, PNG, GIF or WebP, up to 5 MB. Uploaded to Azure Blob Storage.</div>
+    @Html.ValidationMessage("bannerImage", new { @class = "text-danger" })
+</div>

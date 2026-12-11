@@ -29,3 +29,23 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* Event banner on the Details page */
+.event-banner {
+  display: block;
+  max-height: 420px;
+}
+
+/* Shown on the Details page when an event has no banner yet */
+.banner-placeholder {
+  padding: 3rem 1rem;
+  border: 2px dashed var(--bs-border-color);
+  background-color: var(--bs-tertiary-bg);
+  color: var(--bs-secondary-color);
+  text-align: center;
+}
+
+/* Small banner preview on the Edit and Delete pages */
+.banner-thumb {
+  max-height: 140px;
+}

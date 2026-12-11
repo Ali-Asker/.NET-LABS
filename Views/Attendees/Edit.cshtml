@@ -1,0 +1,21 @@
+@model Assignment_1.Models.Attendee
+@{
+    ViewData["Title"] = $"Edit Attendee - {Model.Event?.Title}";
+}
+
+<h1>Edit Attendee - @Model.Event?.Title</h1>
+
+<div class="row">
+    <div class="col-lg-6">
+        <form asp-action="Edit" asp-route-eventId="@Model.EventId" asp-route-id="@Model.Id" method="post">
+            <partial name="_AttendeeFields" />
+
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a asp-action="Index" asp-route-eventId="@Model.EventId" class="ms-2">Back</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

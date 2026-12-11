@@ -1,0 +1,44 @@
+@model Assignment_1.Models.Event
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<h1>@Model.Title</h1>
+
+@if (!string.IsNullOrEmpty(Model.BannerUrl))
+{
+    <img src="@Model.BannerUrl" alt="Banner for @Model.Title" class="img-fluid rounded mb-3 event-banner" />
+}
+else
+{
+    <div class="banner-placeholder rounded mb-3">
+        No banner image yet. <a asp-action="Edit" asp-route-id="@Model.Id">Upload one</a>
+    </div>
+}
+
+<p><strong>Description:</strong> @Model.Description</p>
+<p><strong>Date:</strong> @Model.Date.ToString("yyyy-MM-dd h:mm tt")</p>
+<p><strong>Location:</strong> @Model.Location</p>
+
+<h2>Attendees (@Model.Attendees.Count)</h2>
+
+@if (!Model.Attendees.Any())
+{
+    <p class="text-muted">No one has signed up yet.</p>
+}
+else
+{
+    <ul>
+        @foreach (var attendee in Model.Attendees)
+        {
+            <li>@attendee.Name (@attendee.Email)</li>
+        }
+    </ul>
+}
+
+<div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+    <a class="btn btn-success" asp-controller="Attendees" asp-action="SignUp" asp-route-eventId="@Model.Id">Sign Up</a>
+    <a class="btn btn-secondary" asp-action="Edit" asp-route-id="@Model.Id">Edit Event</a>
+    <a class="btn btn-info" asp-controller="Attendees" asp-action="Index" asp-route-eventId="@Model.Id">Manage Attendees</a>
+    <a asp-action="Index">Back to List</a>
+</div>

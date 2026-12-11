@@ -1,0 +1,28 @@
+@model Assignment_1.Models.Attendee
+@{
+    ViewData["Title"] = $"Sign Up - {Model.Event?.Title}";
+}
+
+<h1>Sign Up for @Model.Event?.Title</h1>
+
+@if (Model.Event != null)
+{
+    <p class="text-muted">
+        @Model.Event.Date.ToString("dddd, MMMM d, yyyy 'at' h:mm tt") &middot; @Model.Event.Location
+    </p>
+}
+
+<div class="row">
+    <div class="col-lg-6">
+        <form asp-action="SignUp" asp-route-eventId="@Model.EventId" method="post">
+            <partial name="_AttendeeFields" />
+
+            <button type="submit" class="btn btn-success">Sign Up</button>
+            <a asp-controller="Events" asp-action="Details" asp-route-id="@Model.EventId" class="ms-2">Back to Event</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

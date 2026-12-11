@@ -1,0 +1,20 @@
+@model Assignment_1.Models.Attendee
+@{
+    ViewData["Title"] = $"Delete Attendee - {Model.Event?.Title}";
+}
+
+<h1>Delete Attendee - @Model.Event?.Title</h1>
+
+<div class="alert alert-warning">Are you sure you want to remove this attendee from the event?</div>
+
+<dl class="row">
+    <dt class="col-sm-2">Name</dt>
+    <dd class="col-sm-10">@Model.Name</dd>
+    <dt class="col-sm-2">Email</dt>
+    <dd class="col-sm-10">@Model.Email</dd>
+</dl>
+
+<form asp-action="Delete" asp-route-eventId="@Model.EventId" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" asp-route-eventId="@Model.EventId" class="ms-2">Back</a>
+</form>
