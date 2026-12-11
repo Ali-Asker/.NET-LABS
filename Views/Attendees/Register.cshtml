@@ -1,0 +1,41 @@
+@model Assignment_1.Models.Attendee
+@{
+    ViewData["Title"] = $"Register - {Model.Event?.Title}";
+}
+
+<h1>Register for @Model.Event?.Title</h1>
+
+@if (Model.Event != null)
+{
+    <p class="text-muted">
+        @Model.Event.Date.ToString("dddd, MMMM d, yyyy 'at' h:mm tt") &middot; @Model.Event.Location
+    </p>
+}
+
+<div class="row">
+    <div class="col-lg-6">
+        <form asp-action="Register" asp-route-eventId="@Model.EventId" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">Your name</label>
+                <input asp-for="Name" class="form-control" autofocus />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            @* The email comes from the logged-in account and is not posted with the form. *@
+            <div class="mb-3">
+                <label for="accountEmail" class="form-label">Email</label>
+                <input id="accountEmail" class="form-control-plaintext" value="@Model.Email" readonly />
+                <div class="form-text">The email of the account you're logged in with.</div>
+            </div>
+
+            <button type="submit" class="btn btn-success">Register</button>
+            <a asp-controller="Events" asp-action="Details" asp-route-id="@Model.EventId" class="ms-2">Back to Event</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

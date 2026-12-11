@@ -3,6 +3,14 @@
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4">Event Manager 3.0</h1>
+    <p>Browse events and register for the ones you want to attend. Attendee lists update live for everyone.</p>
+    <a class="btn btn-primary btn-lg" asp-controller="Events" asp-action="Index">Browse Events</a>
+    @if (User.Identity?.IsAuthenticated != true)
+    {
+        <p class="mt-3 text-muted">
+            <a asp-controller="Account" asp-action="Login">Log in</a> or
+            <a asp-controller="Account" asp-action="Register">create an account</a> to register for events.
+        </p>
+    }
 </div>

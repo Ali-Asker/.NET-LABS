@@ -3,17 +3,24 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Assignment_1</title>
+    <title>@ViewData["Title"] - Event Manager 3.0</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Assignment_1.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Assignment-3.styles.css" asp-append-version="true" />
 </head>
-<body>
+@{
+    var isOrganizer = User.IsInRole(Roles.Organizer);
+
+    // Pages that need live updates (Event Details) set ViewData["UseEventHub"] = true.
+    // Organizers are always connected so they get their private notifications on any page.
+    var useEventHub = isOrganizer || ViewData["UseEventHub"] is true;
+}
+<body data-organizer="@(isOrganizer ? "true" : "false")">
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Assignment_1</a>
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Event Manager 3.0</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -24,30 +31,56 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Events" asp-action="Index">Events</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Events" asp-action="Index">Event Manager</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
                     </ul>
+                    <partial name="_LoginPartial" />
                 </div>
             </div>
         </nav>
     </header>
+
+    @* Private SignalR notifications for Organizers are added here by wwwroot/js/event-hub.js. *@
+    <div id="organizer-notifications" class="notification-stack" aria-live="polite"></div>
+
     <div class="container">
         <main role="main" class="pb-3">
+            @* Messages set with TempData after a create, update, delete, registration, ... *@
+            @if (TempData["Message"] is string message)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @message
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            @if (TempData["Warning"] is string warning)
+            {
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    @warning
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
             @RenderBody()
         </main>
     </div>
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - Assignment_1 - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2026 - Event Manager 3.0 - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    @if (useEventHub)
+    {
+        @* SignalR JavaScript client + the page's shared hub connection. *@
+        <script src="~/lib/microsoft-signalr/dist/browser/signalr.min.js"></script>
+        <script src="~/js/event-hub.js" asp-append-version="true" data-hub-url="@Url.Content("~/hubs/events")"></script>
+    }
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

@@ -1,0 +1,52 @@
+@model Assignment_1.Models.Event
+@{
+    ViewData["Title"] = $"Manage Attendees - {Model.Title}";
+}
+
+<h1>Manage Attendees - @Model.Title</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create" asp-route-eventId="@Model.Id">Add Attendee</a>
+    <a class="ms-2" asp-controller="Events" asp-action="Details" asp-route-id="@Model.Id">Back to Event</a>
+</p>
+
+@if (!Model.Attendees.Any())
+{
+    <p class="text-muted">No attendees yet.</p>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Registration</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var attendee in Model.Attendees)
+            {
+                <tr>
+                    <td>@attendee.Name</td>
+                    <td>@attendee.Email</td>
+                    <td>
+                        @if (attendee.UserId != null)
+                        {
+                            <span class="badge text-bg-success">Self-registered</span>
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-secondary">Added by organizer</span>
+                        }
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Edit" asp-route-eventId="@Model.Id" asp-route-id="@attendee.Id">Edit</a> |
+                        <a asp-action="Delete" asp-route-eventId="@Model.Id" asp-route-id="@attendee.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
